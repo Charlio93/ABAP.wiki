@@ -23,7 +23,7 @@ Ejemplos de transacciones comunes:
 Entendemos pues por transacciones como el link entre usuario o manager y el programa resultante, donde cada 
 transaccion puede tener un programa vinculado y un prorama puede estar vinculado a varias ransacciones 
 
-     Todos los programasdeben empezar por Z como esandar que hara referencia a los programas 
+    Todos los programasdeben empezar por Z como esandar que hara referencia a los programas 
 	con el namespace reservado a lo custom 
 
 El diccionario de abap: (se11) corresponde a la administracion de todas las definiciones de datos
