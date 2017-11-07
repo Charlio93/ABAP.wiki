@@ -25,6 +25,11 @@ En las tablas podemos agrupar los campos y asignarlos a elementos de datos concr
      Para rellenar las tablas podemos usar la Transacción **sm30** y para comprobar los datos de una tabla podemos 
      utilizar la transacción **se16n**
 
+En las tablas recordamos que podemos establecer claves foraneas. La dirección de las claves foraneas és la siguiente: 
+Si a la tabla A le meto una FK a una tabla B, significa que la tabla A va a DEPENDER de la B, de manera que si en B no existe el valor del campo que forma parte de la FK, en la tabla A obtendremos un error. 
+
+           ( A --- FK --- B      =>      A --- depende --- B )
+
 ## Vistas 
 
 ## Ayudas 
