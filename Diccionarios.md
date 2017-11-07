@@ -20,5 +20,7 @@ Los dominios nos ayudan a darle una estructura a los campos, con una cantidad de
 Son elementos que se vinculan a un dominio en concreto, pueden ser modificados por el usuario y nos ayudan a asignar estructuras para cada campo en la tabla. És decir todos los campos de la tabla pueden tener elementos de datos, que estos a su vez están vinculados con los dominios, recordamos que son los responsables de dar una estructura definida. 
 
 ## Tablas 
-En las tablas podemos agrupar los campos y asignarlos a elementos de datos concretos 
+En las tablas podemos agrupar los campos y asignarlos a elementos de datos concretos.
+   Para rellenar las tablas podemos usar la Transacción **sm30** y para comprobar los datos de una tabla podemos utilizar 
+   la transacción **se16n**
 
