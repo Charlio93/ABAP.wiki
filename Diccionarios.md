@@ -30,6 +30,8 @@ Si a la tabla A le meto una FK a una tabla B, significa que la tabla A va a DEPE
 
            ( A --- FK ---> B      =>      A --- depende ---> B )
 
+Las tablas tienen una pestaña llamada *Labels* es en este lugar donde deberemos definir los nombres de las cabezeras de los datos, como es capa cliente ha de adequarse a ellos. 
+
 Existen muchos tipos de tablas, pero las mas importantes son las custom y las master 
 
 ### Tablas custom 
@@ -44,7 +46,10 @@ Este tipo de tablas son las que contendrán la información básica del cliente 
 
 Las vistas en SAP tienen mucha importancia, sobre todo para las tablas custom. Para las tablas Master no tiene sentido hacer vistas, porque en muchos casos la información que contiene es abstracta y no puede ser modificada, ya que muchas veces en una celda puede contenerse otra tabla. (Las tablas Master no acaban de ser una tabla de objetos, pero es algo similar). 
 
-Siempre que querramos hacer una vista simplemente hay que asociarla a
+Siempre que querramos hacer una vista simplemente con la transacción **se11** creamos una nueva vista, la asociamos a una tabla y en la pestanya _view fields_ asignamos los campos que queremos mostrar. 
+
+Para consolidar los cambios iremos a _Utilidades->Generador actualiz.tab_ y siempre que hagamos una modificación de la vista deberemos pasar por este proceso para consolidar los cambios 
+      
  
 ## Ayudas 
 
