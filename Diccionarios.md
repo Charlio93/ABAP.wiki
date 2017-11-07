@@ -25,3 +25,16 @@ En las tablas podemos agrupar los campos y asignarlos a elementos de datos concr
      Para rellenar las tablas podemos usar la Transacción **sm30** y para comprobar los datos de una tabla podemos 
      utilizar la transacción **se16n**
 
+## Vistas 
+
+## Ayudas 
+
+Una ayuda para búsqueda es un objeto del diccionario ABAP que nos ayuda a abstraer cierta información de una tabla a través de uno o varios campos de la misma. 
+Existen dos tipos de ayudas de búsqueda:
+
+* Elementales --> Determina las entradas posibles
+* Compuesta --> consta de varias ayudas para la búsqueda elemental 
+
+Las ayudas son muy sencillas de utilizar simplemente al crearla le asignamos la tabla fuente, los parámetros que queremos para el "dialog" y después asignamos los campos que queremos mostrar, teniendo en cuenta si estos campos son de entrada o de salida. 
+Por ultimo, tenemos que asignar la LPOS y SPOS (aunque desconozco su funcionalidad, simplemente asignando un indice numérico para ambos campos y para cada row sera suficiente)
+
