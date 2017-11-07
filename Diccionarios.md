@@ -38,3 +38,4 @@ Existen dos tipos de ayudas de búsqueda:
 Las ayudas son muy sencillas de utilizar simplemente al crearla le asignamos la tabla fuente, los parámetros que queremos para el "dialog" y después asignamos los campos que queremos mostrar, teniendo en cuenta si estos campos son de entrada o de salida. 
 Por ultimo, tenemos que asignar la LPOS y SPOS (aunque desconozco su funcionalidad, simplemente asignando un indice numérico para ambos campos y para cada row sera suficiente)
 
+![](https://drive.google.com/drive/folders/1-efL96YyqG2-ysujrhYihJ-N_-3ngIrR)
