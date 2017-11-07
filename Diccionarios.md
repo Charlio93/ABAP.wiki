@@ -30,8 +30,22 @@ Si a la tabla A le meto una FK a una tabla B, significa que la tabla A va a DEPE
 
            ( A --- FK ---> B      =>      A --- depende ---> B )
 
+Existen muchos tipos de tablas, pero las mas importantes son las custom y las master 
+
+### Tablas custom 
+
+Son tablas que utilizamos para añadir información que no son datos reales proporcionados por el cliente, són mas bien tablas de consultas de datos internos, como por ejemplo una tabla que contengo los turnos de una oficina seguidos de una descripción. 
+
+### Tablas Master 
+
+Este tipo de tablas son las que contendrán la información básica del cliente los datos reales 
+
 ## Vistas 
 
+Las vistas en SAP tienen mucha importancia, sobre todo para las tablas custom. Para las tablas Master no tiene sentido hacer vistas, porque en muchos casos la información que contiene es abstracta y no puede ser modificada, ya que muchas veces en una celda puede contenerse otra tabla. (Las tablas Master no acaban de ser una tabla de objetos, pero es algo similar). 
+
+Siempre que querramos hacer una vista simplemente hay que asociarla a
+ 
 ## Ayudas 
 
 Una ayuda para búsqueda es un objeto del diccionario ABAP que nos ayuda a abstraer cierta información de una tabla a través de uno o varios campos de la misma. 
