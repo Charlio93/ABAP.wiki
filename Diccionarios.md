@@ -21,6 +21,7 @@ Son elementos que se vinculan a un dominio en concreto, pueden ser modificados p
 
 ## Tablas 
 En las tablas podemos agrupar los campos y asignarlos a elementos de datos concretos.
-   Para rellenar las tablas podemos usar la Transacción **sm30** y para comprobar los datos de una tabla podemos utilizar 
-   la transacción **se16n**
+   
+     Para rellenar las tablas podemos usar la Transacción **sm30** y para comprobar los datos de una tabla podemos 
+     utilizar la transacción **se16n**
 
