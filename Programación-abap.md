@@ -13,5 +13,14 @@ Accederemos a la transacción se38 para crear uno nuevo. En el primer dialogo de
 * Include        --> Son de carácter global, constituyen un fragmento de código que puede invocarse desde otros programas 
 * Executable     --> El radicional programa con inicio y fin que ejecutara todas sus instrucciones hasta terminar su proceso
 
+En cualquier programa, podemos disinguir una serie de fases de ejecución, trabajaremos con: 
+
+* Inicialitzaion --> fase de declaración de varaiables 
+* Start_of_Selection --> Antes de la apertura de una curren-screen 
+* End_of_Selection --> Posterior al cierre de la current-screen
+
+El uso de includes en ABAP es muy importante nos ayuda a modular el código y hacerlo mucho mas inteligible. De hecho existen algunos estándares de includes que deben tenerse en cuenta y usarse a menudo: 
+
+* 
  
 
