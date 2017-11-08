@@ -24,8 +24,8 @@ Son elementos que se vinculan a un dominio en concreto, pueden ser modificados p
 ## Tablas 
 En las tablas podemos agrupar los campos y asignarlos a elementos de datos concretos.
    
-     Para rellenar las tablas podemos usar la Transacción **sm30** y para comprobar los datos registrados en ella podemos 
-     utilizar la transacción **se16n**
+          Para rellenar las tablas podemos usar la Transacción **sm30** y para comprobar los datos registrados en ella 
+          podemos utilizar la transacción **se16n**
 
 En las tablas recordamos que podemos establecer claves foraneas. La dirección de las claves foraneas és la siguiente: 
 Si a la tabla > A > le añado una FK y la relaciono con un campo de otra tabla, > B > , significa que la tabla > A > va a **DEPENDER** de la > B >, de manera que si en > B > no existe el valor del campo que forma parte de la FK, en la tabla > A > obtendremos un error. 
