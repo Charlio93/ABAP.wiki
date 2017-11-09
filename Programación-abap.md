@@ -21,6 +21,14 @@ En cualquier programa, podemos disinguir una serie de fases de ejecución, traba
 
 El uso de includes en ABAP es muy importante nos ayuda a modular el código y hacerlo mucho mas inteligible. De hecho existen algunos estándares de includes que deben tenerse en cuenta y usarse a menudo: 
 
-* 
+* nombre_programa_top   --> Incluiremos todas aquellas variables susceptibles a ser modificadas
+* nombre_programa_sel   --> Diseñaremos la pantalla de selección
+
+
+# Declaración de variables
+
+Las variables deben siempre assignarse a un TYPE. Para abap este es un paso importante, así como en java, asignas simplemente el tipo de variable, en ABAP los tipos de variables pueden contener muchisima información des de funcionalidades ayudas, textos y traducciones, por tanto es interesante siempre que declare una función comprobar que no existe antes un data element que se ajuste a nuestras necesidades, de lo contrario seria conveniente declararlo completando toda su información. 
+
+
  
 
