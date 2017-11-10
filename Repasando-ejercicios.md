@@ -2,11 +2,11 @@
 
 En este articulo se irán comentando una serie de ejercicios, y los métodos destacados mas utilizados con la finalidad de obtener un resumen de las funcionalidades y algunos consejos y así evitar que caigan al olvido durante mi formación. 
 
-##Ejercicio 4 
+## Ejercicio 4 
 
 En este ejercicio teníamos que hacer un sumatorio, pidiendo al usuario que introduzca una fecha y el valor que le quiere sumar. 
 
-###Podemos destacar: 
+### Podemos destacar: 
 
 Las variables que no vayan a ser a nivel de código susceptibles a ser modificadas las podemos declarar con el valor **DEFAULT**
 
@@ -20,7 +20,7 @@ La variable _Pzdate_ contiene el valor de la fecha actual, pero después de hace
 
 Lo vemos : para el día 10/11/2017 la variable de sistema **Sy-Datum** guarda '20171110' Con el código mostrado le estamos diciendo que los 2 valores siguientes contando a aparir del dígito 6 valdrán ahora '01', dejando la fecha modificada al primer día del mes actual.
 
-##Ejercicio 5
+## Ejercicio 5
 
 En este ejercicio hemos mostrado los valores de la tabla sflight por pantalla, dejando que el usuario seleccione un par de parámetros para filtrar.
 
