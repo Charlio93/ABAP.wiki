@@ -47,5 +47,25 @@ Declaración de las tablas siempre trabajo con tres conceptos:
 
 `gt_flightstruc TYPE TABLE OF gty_flightstruc.`
 
+## Consultas Select
+
+    SELECT carrid connid fldate price currency planetype seatsmax seatsocc
+    INTO TABLE gt_flightstruc
+    FROM sflight
+    WHERE carrid EQ p_zcomp AND fldate IN p_zdate1.
+
+Podemos ver una entrada de select donde cargamos los datos de la tabla sfligt a nuestra variable de Type table creada por nosotros y referenciada al types, también declarada por nosotros. 
+
+## Mostrado por pantalla 
+
+ LOOP AT gt_flightstruc INTO gt_sflight.
+    WRITE:  /,(10)gt_sflight-carrid,
+              ...
+ ENDLOOP.
+
+Si nos fijamos estamos recorriendo nuestra tabla interna creada, pero ahora para mostrar los datos tiramos de la variable tipo type creada anteriormente. 
+
+
+
 
 
