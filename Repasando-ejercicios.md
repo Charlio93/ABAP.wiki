@@ -94,7 +94,7 @@ En este ejercicio hemos trabajado con los field-symbols, estos elementos pueden 
 
 Para este caso estamos recorriendo nuestra tabla interna y cada row del bucle se la asignamos a nuestro field-symbol, de manera que con nuestro field-symbol podemos aplicar condiciones en función del valor que tena asignado en cada iteración. 
 
-Otro concepto trabajado en este ejercicio es el de los mensajes. La trasacción para los mensajes es se91 donde podemos ver un registro de mensajes predefinidos junto con sus ID, podemos crear nuevos mensjaes y mediante el simbolo de _&_ podemos asignar variables en ese espacio reservado, para llamar a ese mensaje lo haremos así: 
+Otro concepto trabajado en este ejercicio es el de los mensajes. La trasacción para los mensajes es se91 donde podemos ver un registro de mensajes predefinidos junto con sus ID, podemos crear nuevos mensjaes y mediante el simbolo de _&n_ podemos asignar variables en ese espacio reservado, para llamar a ese mensaje lo haremos así: 
 
       MESSAGE i018(zre001) WITH contador.
 
