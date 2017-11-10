@@ -58,10 +58,10 @@ Podemos ver una entrada de select donde cargamos los datos de la tabla sfligt a 
 
 ## Mostrado por pantalla 
 
- LOOP AT gt_flightstruc INTO gt_sflight.
-    WRITE:  /,(10)gt_sflight-carrid,
-              ...
- ENDLOOP.
+     LOOP AT gt_flightstruc INTO gt_sflight.
+         WRITE:  /,(10)gt_sflight-carrid,
+         ...
+     ENDLOOP.
 
 Si nos fijamos estamos recorriendo nuestra tabla interna creada, pero ahora para mostrar los datos tiramos de la variable tipo type creada anteriormente. 
 
