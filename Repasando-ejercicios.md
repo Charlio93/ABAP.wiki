@@ -28,7 +28,7 @@ Declaración de las tablas siempre trabajo con tres conceptos:
 
 ### Los types 
 
-`TYPES: BEGIN OF gty_flightstruc,
+TYPES: BEGIN OF gty_flightstruc,
          carrid    TYPE s_carr_id,
          connid    TYPE s_conn_id,
          fldate    TYPE s_date,
@@ -37,7 +37,7 @@ Declaración de las tablas siempre trabajo con tres conceptos:
          planetype TYPE s_planetye,
          seatsmax  TYPE s_seatsmax,
          seatsocc  TYPE s_seatsocc.
-TYPES END OF gty_flightstruc.`
+TYPES END OF gty_flightstruc.
 
 ### Variable de type referenciada al type
 
