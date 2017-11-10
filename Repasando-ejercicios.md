@@ -65,6 +65,42 @@ Podemos ver una entrada de select donde cargamos los datos de la tabla sfligt a 
 
 Si nos fijamos estamos recorriendo nuestra tabla interna creada, pero ahora para mostrar los datos tiramos de la variable tipo type creada anteriormente. 
 
+## Ejercicio 6 
+
+La calculadora, trabajamos con los parámetros de la pantalla de selección y una variable que guarda el resultado, concatenando IF ELSE y comprobando que radiobutton esta seleccionado, realizamos una operación o otra
+
+     Para comprobar si un radiobutton esta seleccionado, igualaremos su parámetro a 'X' caso afirmativo estará 
+     seleccionado en nuestra pantalla de selección. 
+
+## Ejercicio 7 
+
+En este ejercicio trabajaremos sobre la tabla interna, ajustando la salida a nuestras necesidades. 
+En mi caso particular he limitado los datos a través de la consulta, a pesar de que las tablas internas tienen funciones de ordenado y de mostreo limitado de rows, esto puede hacerse desde el mismo SQL: 
+
+     SELECT carrid connid fldate price UP TO 5 ROWS
+     INTO TABLE gt_tablefliht
+     FROM sflight
+     WHERE carrid EQ p_carrid
+     ORDER BY price.
+
+## Ejercicio 8 
+
+En este ejercicio hemos trabajado con los field-symbols, estos elementos pueden capturar la row actual del loop y nos permiten modificar su valor. 
+
+     LOOP AT p_gt_struct ASSIGNING <lfs_table>.
+        IF <lfs_table>-price > 40000.
+        ENDIF.
+     ENDLOOP. 
+
+Para este caso estamos recorriendo nuestra tabla interna y cada row del bucle se la asignamos a nuestro field-symbol, de manera que con nuestro field-symbol podemos aplicar condiciones en función del valor que tena asignado en cada iteración. 
+
+Otro concepto trabajado en este ejercicio es el de los mensajes. La trasacción para los mensajes es se91 donde podemos ver un registro de mensajes predefinidos junto con sus ID, podemos crear nuevos mensjaes y mediante el simbolo de _&_ podemos asignar variables en ese espacio reservado, para llamar a ese mensaje lo haremos así: 
+
+      MESSAGE i018(zre001) WITH contador.
+
+Donde contador es la variable, i018 el ID y (zre001) la clase a la que pertenece el mensaje. 
+
+
 
 
 
