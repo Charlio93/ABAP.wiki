@@ -13,7 +13,11 @@ Accederemos a la transacción se38 para crear uno nuevo. En el primer dialogo de
 * Include        --> Son de carácter global, constituyen un fragmento de código que puede invocarse desde otros programas 
 * Executable     --> El radicional programa con inicio y fin que ejecutara todas sus instrucciones hasta terminar su proceso
 
-En cualquier programa, podemos disinguir una serie de fases de ejecución, trabajaremos con: 
+# Eventos
+
+Los eventos nos sirven para estructurar nuestro código en función del _tempo_ del programa. Un prorama compilado en sap dispone de varias fases por las que ira transcurriendo, en cada una de estas fases nosotros podremos añadir sentencias. De esta manera tenemos un control total en todo momento de la aplicación, ya que podemos ejecutar diferentes sentencias en diferentes estados dentro de la vida del programa.
+
+Como he mencionado anteriormente hay varios eventos pero los que considero mas importantes son los siguientes 5, se encuentran ordenados de manera temporal:  
 
 * Inicialitzaion --> fase de inicialización de parámetros y criterios de selcción
 * Output selection screen --> Fase que se encuentra justo antes de pintar la pantalla de selcción (BUCLE)
@@ -21,7 +25,13 @@ En cualquier programa, podemos disinguir una serie de fases de ejecución, traba
 * Start_of_Selection --> Momento de selcción de los datos por el usuario
 * End_of_Selection --> Momento para mostrar los datos requeridos por pantalla
 
-El uso de includes en ABAP es muy importante nos ayuda a modular el código y hacerlo mucho mas inteligible. De hecho existen algunos estándares de includes que deben tenerse en cuenta y usarse a menudo: 
+Output selection y At selection screen son dos eventos que un momento dado del programa se encuentran en un bucle infinito esperando una respuesta por parte del usuario, en el momento que el usuario asigna un valor o realiza una acción que nosotros consideremos se saldrá de este bucle y seguira realizando lso eventos restantes hasta llegar al final de la vida de este. 
+
+Cabe destacar que en la fase de bucle de eventos no deberemos hacer ningún tipo de modificación de variables, ya que estas se perderían, todas las declaraciones deberían encontrarse en el evento del INICIALITZATION si queremos que no pierdan.  
+
+# INCLUDES
+
+El uso de includes en ABAP es muy importante nos ayuda a modular el código y hacerlo mucho mas inteligible. De hecho existen algunos estándares de includes que deben tenerse en cuenta: 
 
 * nombre_programa_top   --> Incluiremos todas aquellas variables susceptibles a ser modificadas
 * nombre_programa_sel   --> Diseñaremos la pantalla de selección
