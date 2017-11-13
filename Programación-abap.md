@@ -15,9 +15,11 @@ Accederemos a la transacción se38 para crear uno nuevo. En el primer dialogo de
 
 En cualquier programa, podemos disinguir una serie de fases de ejecución, trabajaremos con: 
 
-* Inicialitzaion --> fase de declaración de varaiables 
-* Start_of_Selection --> Antes de la apertura de una curren-screen 
-* End_of_Selection --> Posterior al cierre de la current-screen
+* Inicialitzaion --> fase de inicialización de parámetros y criterios de selcción
+* Output selection screen --> Fase que se encuentra justo antes de pintar la pantalla de selcción (BUCLE)
+* At selection screen --> Controla la entrada de datos por el usuario (BUCLE)   
+* Start_of_Selection --> Momento de selcción de los datos por el usuario
+* End_of_Selection --> Momento para mostrar los datos requeridos por pantalla
 
 El uso de includes en ABAP es muy importante nos ayuda a modular el código y hacerlo mucho mas inteligible. De hecho existen algunos estándares de includes que deben tenerse en cuenta y usarse a menudo: 
 
