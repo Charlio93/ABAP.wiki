@@ -29,7 +29,7 @@ Output selection y At selection screen son dos eventos que un momento dado del p
 
 Cabe destacar que en la fase de bucle de eventos no deberemos hacer ningún tipo de modificación de variables, ya que estas se perderían, todas las declaraciones deberían encontrarse en el evento del INICIALITZATION si queremos que no pierdan.  
 
-# INCLUDES
+# Include
 
 El uso de includes en ABAP es muy importante nos ayuda a modular el código y hacerlo mucho mas inteligible. De hecho existen algunos estándares de includes que deben tenerse en cuenta: 
 
