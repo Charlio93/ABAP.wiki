@@ -30,5 +30,49 @@ El uso de includes en ABAP es muy importante nos ayuda a modular el código y ha
 Las variables deben siempre assignarse a un TYPE. Para abap este es un paso importante, así como en java, asignas simplemente el tipo de variable, en ABAP los tipos de variables pueden contener muchisima información des de funcionalidades ayudas, textos y traducciones, por tanto es interesante siempre que declare una función comprobar que no existe antes un data element que se ajuste a nuestras necesidades, de lo contrario seria conveniente declararlo completando toda su información. 
 
 
+# Las clases 
+
+Es muy sencillo programar en ABAP con programación POO, para hacer una clase deberemos hacer lo siguiente: 
+
+### Declarar su estructura 
+
+En este apartado simplemente declararemos cuantos métodos tiene nuestra clase y como se llaman, y las variables que necesitaremos junto con el tipo 
+
+ 
+      CLASS c_miclase DEFINITION.
+        PUBLIC SECTION.
+        METHODS: imprimir, saludo.
+        PRIVATE SECTION.
+        DATA: contador TYPE i VALUE 123.
+      ENDCLASS.
+
+Las clases como podemos ver disponen de secciones **publicas** o **privadas**. Por defecto dejaremos que los metodos sean públicos si deseamos llamarlos desde fuera y las variables las podemos declarar como privadas.
+
+### La implementación
+
+En esta sección deberemos especificar que hacen nuestros métodos, es decir, programaremos los métodos   
+
+     CLASS c_miclase IMPLEMENTATION.
+        METHOD imprimir.
+        contador = contador + 1.
+        WRITE :/ 'El valor es:' , contador.
+        ENDMETHOD.
+     ENDCLASS.
+
+En este caso solo hemos declarado un método llamado imprimir, que suma uno al valor predefinido de la vaiable de la clase anteriormente declarada.
+
+
+### Instancia de la clase
+
+Una vez tenemos la clase declarada y funcional solo deberemos invocarla en nuestro código :
+
+
+     DATA: myclase TYPE REF TO c_miclase.
+     CREATE OBJECT myclase.
+     CALL METHOD myclase->imprimir.
+
+Como podemos observar primero la instanciamos en nuestro código y después llamamos a los metodos de esa cloase, cuando queramos y tantas veces como queramos.
+
+
  
 
