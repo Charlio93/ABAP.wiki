@@ -43,6 +43,72 @@ Las variables deben siempre assignarse a un TYPE. Para abap este es un paso impo
 
 Siempre que se declare una variable por la referencia **TYPE** _SAP_ buscará el elemento indicado a continuación en su propio diccionario. Sin embargo si quieres declarar variables de rango y vas a utilizar sentencias de referencia como **LIKE o FOR** en ese caso el elemento que se indique a continuación deberá ser una variable que exista en nuestro código 
 
+
+# Declaración de rangos 
+
+
+#Tablas internas
+
+Para entender como funcionan las tablas en ABAP deberemos entender dos conceptos: 
+
+### Estructuras
+
+Por redundante que parezca antes de declarar una estructura debe declararse la estructura de esa estructura, lo haremos así: 
+
+     TYPES: BEGIN OF estruct1,
+             carrid    TYPE s_carr_id,
+             connid    TYPE s_conn_id,
+             fldate    TYPE s_date,
+             price     TYPE sflight-paymentsum.
+     TYPES END OF estruct1.
+
+En este ejemplo podemos ver como declaramos la estructura de nuestra estructura asignando campos de una tabla ya existente (sflight)
+
+El siguiente paso sera declarar esta estructura como una variable que podemos usar luego a modo de estructura: 
+     gt_sflight TYPE estruct1. 
+
+### Tablas
+
+Una vez declarada la estructura, declararemos la tabla interna: 
+     gt_flighttabla TYPE TABLE OF estruct1.
+
+Si nos fijamos la tabla interna tambien la declaramos a partir de la estructura que a su misma vez anteriormente hemso utilizado para declarar una variable de estructura para nuestro código. 
+
+## Obtención de datos 
+
+La obtención de datos la haremos a partir de la tabla madre que contiene los datos en questión y la pasaremos a nuestra tabla interna declarad: 
+
+    SELECT carrid connid fldate paymentsum
+    INTO TABLE gt_flighttabla
+    FROM sflight
+
+## Mostreo de datos 
+
+Para mostrar por pantalla los datos de una tabla interna utilizaremos el bucle destinado a ello, el **LOOP**.
+Además esta vez utilizaremos la estructura que habíamos declarado antes donde volcaremos la información de nuestra tabla interna sobre esta estructura para mostrar los datos, veamoslo:  
+
+    LOOP AT gt_flighttable INTO  gt_sflight.
+    WRITE: /, (15)gt_sflight-carrid,
+              (15)gt_sflight-connid,
+              gt_sflight-fldate,
+              gt_sflight-price.
+    ENDLOOP.
+
+## Edición de datos 
+
+## Funciones de las tablas internas. 
+
+# Field Symbols
+
+Los field Symbols son unos apuntadores de memoria que pueden utilizarse para realizar modificaciones en el contenido de las tablas. Los podemos declarar de esta forma: 
+
+    FIELD-SYMBOLS <lfs_table> TYPE gty_flightstruc.
+
+Donde _lfs-table_ es el nombre del field Symbol y _gty_flightstruc_ es el _BEGIN OF_ o la estructura que hayamos declarado.
+
+Podemos acceder a modificar cualquier campo de la tabla mediante una sentencia parecida a esta: 
+   <lfs_table>-price = <lfs_table>-price * 3.
+
 # Subrutinas
 
 Las subrutinas son una especie de métodos que se declaran de manera local en nuestro codigo y que realizan una serie de funciones que necesitemos en código, ejemplos de subrutinas pueden ser, impresión de una tabla, cualquier acción de mantenimiento de una tabla, cálculos... 
