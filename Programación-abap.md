@@ -33,6 +33,40 @@ Las variables deben siempre assignarse a un TYPE. Para abap este es un paso impo
 
 Siempre que se declare una variable por la referencia **TYPE** _SAP_ buscará el elemento indicado a continuación en su propio diccionario. Sin embargo si quieres declarar variables de rango y vas a utilizar sentencias de referencia como **LIKE o FOR** en ese caso el elemento que se indique a continuación deberá ser una variable que exista en nuestro código 
 
+# Subrutinas
+
+Las subrutinas son una especie de métodos que se declaran de manera local en nuestro codigo y que realizan una serie de funciones que necesitemos en código, ejemplos de subrutinas pueden ser, impresión de una tabla, cualquier acción de mantenimiento de una tabla, cálculos... 
+
+     Todas las subrutinas pueden incluirse dentro de un mismo **include**!
+
+La estructura que utilizaremos para declarar nuestras subrutinas es la siguiente: 
+
+     *Inicio del include mi_include 
+      
+      FORM 1
+         _código_
+      ENDFORM
+      ...
+      FORM n
+         _código_
+      ENDFORM
+
+     *Inicio del include mi_include 
+
+Para llamar luego a nuestra subrutina particular utilizaremos la siguiente sentencia, donde lo necesitemos dentro de nuestro código: 
+
+     PERFORM _nombre del form_ 
+
+Añadir que en las subrutinas podemos pasar variables que esten declaradas en nuestro código y las podemos pasar de dos maneras: 
+
+* USING --> Paso por valor
+* CHANGING --> Paso por referéncia 
+
+Ejemplo: 
+    PERFORM Show_data USING gt_flightstruc.
+
+Como podemos observar estamos llamando a una subrutina que al parecer nos mostrara los datos de una tabla interna y la estamos pasando en modo _Changing_ por lo que si modificamos en la subrutina esta tabla interna, la tabal declarado en el código se vera afectada por estas modificaciones. 
+
 # Las clases 
 
 Es muy sencillo programar en ABAP con programación POO, para hacer una clase deberemos hacer lo siguiente: 
