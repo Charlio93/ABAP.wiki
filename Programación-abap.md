@@ -46,8 +46,19 @@ Siempre que se declare una variable por la referencia **TYPE** _SAP_ buscará el
 
 # Declaración de rangos 
 
+Los rangos son muy útiles para acotar nuestras búsquedas o tablas internas. 
 
-#Tablas internas
+Para declarar los rangos en  la pantalla de selección lo haremos así 
+    
+     SELECT-OPTIONS p_carrid FOR gs_sflight-carrid.
+
+Donde **P-carrid** es el nombre del parametro que usaremos y **gs_sflight-carrid** es el campo de la tabla interna que contiene el abanico de valores de selección para nuestro rango. 
+
+Existen diversas formas de utilizarlo, la mayoría de las veces lo usaremos en filtros de SQL, para ello añadiremos a nuestra consulta la siguiente sentencia WHERE:
+     
+    WHERE carrid IN p_carrid. 
+
+# Tablas internas
 
 Para entender como funcionan las tablas en ABAP deberemos entender dos conceptos: 
 
@@ -94,9 +105,51 @@ Además esta vez utilizaremos la estructura que habíamos declarado antes donde 
               gt_sflight-price.
     ENDLOOP.
 
-## Edición de datos 
-
 ## Funciones de las tablas internas. 
+
+Las tablas internas **NO** pueden ser consultadas mediante sentencias SQL, sin embargo tenemos varias opciones para trabajar con ellas. A continuación se listaran algunas de ellas 
+
+### Read Table
+
+Esta sentencia de busca es muy eficiente para localizar registros únicos y concretos, es decir si tenemos la clave de un registro al cual queremos acceder podemos usar esta sentencia.
+ 
+    READ TABLE gt_intern INTO gs_intern WITH KEY g_carrname.
+
+Traducido, leemos la tabla a partir de nuestra estructura y buscamos si algun campo de esta tabla contiene como clave el valor de la variable **g-carrname** En caso de que no lo encuentre el valor de la variable de sistema _sy-subrc_ sera modificada al valor 4
+
+### LOOP 
+
+Existe un bucle personalizado para recorrer las tablas, las podemos recorrer sobre estructuras o sobre los field-symbols, que veremos mas adelante... 
+
+Lo vemos: 
+    LOOP AT gt_sflight INTO gs_sflight.
+    ...
+    ENDLOOP. 
+
+En este caso recorremos las _rows_ de la tabla sobre su propia estructura interna y para cada iteración podemos realizar condiciones, llamadas a funciones, creación de tablas o estructuras... 
+
+### APPEND / MODIFY
+
+Estas sentencias nos permiten añadir o modificar registros determinados para ello evidentemente deberemos estar dentro de un _LOOP_. 
+
+La sentencia **APPEND** nos permite añadir sobre una tabla las ultimas modificaciones realizadas. Lo vemos: 
+
+        gs_intern-carrid = g_carrname. 
+        gs_intern-disponibles = ( gs_sflight-seatsmax - gs_sflight-seatsocc ).
+        APPEND gs_intern TO gt_intern.
+
+Como podemos observar asignamos unos valores a los campos de la tabla _gt-intern_ y despues hacemos el _APPEND_ 
+
+La sentencia **MODIFY** funciona parecido solo que si viene precedida de una lectura de linea (read-table o field-symbol) podremos modificar esa linia en contexto. Lo vemos: 
+
+    READ TABLE gt_intern INTO gs_intern WITH KEY g_carrname.
+    IF sy-subrc IS INITIAL. 
+        gs_intern-disponibles = gs_intern-disponibles + ( gs_sflight-seatsmax - gs_sflight-seatsocc ).
+        MODIFY TABLE gt_intern FROM gs_intern .
+    ENDIF.
+
+Como vemos primero comprobamos que realmente hemos obtenido la linea con la clave indicada, después le modificamos el cambio y para finalizar sentenciamos la modificación para dejar constancia de nuestros nuevos datos. 
+
 
 # Field Symbols
 
