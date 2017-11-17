@@ -150,7 +150,79 @@ Con modificar el valor de los diferentes campos sera suficiente. Después debere
 
       is_layout = alv_layout
 
- 
+
+### Catálogos automáticos
+
+Existe una función que nos genera de manera automática los catálogos pero no suele ser muy fiable ya que tiene mucha limitación ya que declarado de manera manual puedes personalizar cada celda con sus propias características. 
+
+Para declararlo lo haremos así: 
+     
+      DATA: lt_fcat TYPE slis_t_fieldcat_alv.
+      CALL FUNCTION 'REUSE_ALV_FIELDCATALOG_MERGE'
+        EXPORTING
+          i_program_name     = sy-repid       ---->  Numero del report 
+          i_internal_tabname = 'GT_TABP'      ---->  Nuestra tabla interna llena de datos
+          i_inclname         = 'ZTAB1302'     ---->  La estructura de la tabla (DEBE ESTAR EN EL DICCIONARIO)
+       CHANGING
+          ct_fieldcat        = lt_fcat.       ----> La estructura que necesitara la función para montar la grid de ALV 
+
+
+
+De esta manera al llamar a la función tendremos nuestro catalogo auto-generado en _lf-cat_
+
+### Listas 
+
+Las ALV no solo pueden visualizarse como un GRID, también se pueden ver como una lista. El funcionamiento es exactamente el mismo, tan solo cambia la función: 
+
+     CALL FUNCTION 'REUSE_ALV_LIST_DISPLAY'
+
+### Guardados de Layout (Variantes) 
+
+Es posible configurar el layout de los ALV y guardarlos para poder mantener ese modo de visualización. Para ello deberemos llamar a una función: 
+
+     DATA: wa_variant TYPE disvariant,
+           wa_variant1 TYPE disvariant.
+     FORM variantes.
+       DATA: lv_exit(1) TYPE c. "ALV exit
+       wa_variant-report = sy-repid.
+       wa_variant-variant = p_vari.         ---> p_varid es nuesro parametro de la pantalla de selección
+
+     CALL FUNCTION 'REUSE_ALV_VARIANT_F4'
+        EXPORTING
+          is_variant = wa_variant         ----> Pasamos el variante relleno 
+          i_save     = 'X'
+        IMPORTING
+        e_exit     = lv_exit
+        es_variant = wa_variant1.        ---> Obenemos el variante modificado por la función lista para entregar al ALV
+  
+    p_vari = wa_variant1-variant.
+    ENDFORM.
+
+Después de esto deberemos añadir a la función del ALV las sigueintes sentencias:
+
+      i_save                   = 'X'
+      is_variant               = wa_variant1 
+
+También nuestro flujo principal de aplicación deberá tener estos eventos: 
+
+      AT SELECTION-SCREEN ON VALUE-REQUEST FOR p_vari.
+         PERFORM variantes.
+      END-OF-SELECTION.
+         CLEAR wa_variant1.
+         wa_variant1-report   = sy-repid.
+         wa_variant1-variant  = p_vari.
+         wa_variant1-username = sy-uname.
+
+Y en la pantalla de selcción: 
+
+     PARAMETERS p_vari TYPE SLIS_VARI. 
+
+Como resultado en nuestro report tendremos la posibilidad de seleccionar un layout guardado y usarlo, y siempre que entremos en el modo ejecución podremos crear nuevos layouts. 
+
+
+
+
+
 
 
   
