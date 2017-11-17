@@ -33,10 +33,19 @@ La cabecera la capturamos a través de un evento,por ello su preparación e impl
 
 Declaraciones top: 
    
-   CONSTANTS: formname_top_of_page TYPE slis_formname VALUE 'TOP_OF_PAGE'.
-   .
-   DATA: ti_evento   TYPE slis_t_event,
+    CONSTANTS: formname_top_of_page TYPE slis_formname VALUE 'TOP_OF_PAGE'.
+    .
+    DATA: ti_evento   TYPE slis_t_event,
          ti_cabecera TYPE slis_t_listheader.
+
+    DEFINE lineacab.
+      hline-typ  = &1.
+      hline-key  = &2.
+      write &3 to texto.
+      hline-info = texto.
+      append hline to ti_cabecera.
+      clear texto.
+    END-OF-DEFINITION.
 
 
 
