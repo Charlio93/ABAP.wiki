@@ -239,6 +239,26 @@ Una vez tenemos la clase declarada y funcional solo deberemos invocarla en nuest
 
 Como podemos observar primero la instanciamos en nuestro código y después llamamos a los metodos de esa cloase, cuando queramos y tantas veces como queramos.
 
+# Macros 
+
+Las macros son fragmentos de código que pueden declararse en el TOP con la finalidad de evitar repeticiones de código, funcionan parecido a las subrutinas pero de alguna manera son algo mas sencillas. Además simplifican mucho la llamada dentro de código. 
+
+Lo vemos: 
+
+    DEFINE lineacab.
+      hline-typ  = &1.
+      hline-key  = &2.
+      write &3 to texto.
+      hline-info = texto.
+      append hline to ti_cabecera.
+      clear texto.
+    END-OF-DEFINITION.
+
+Y en código las llamamos así 
+
+    lineacab 'H' space 'Reporte de Facturas 2.0'.
+
+Como podemos ver primero nombramos la macro que queremos luego sucesivamente le damos los valores de las variables que necesitamos en la macro (&1, &2..). Pueden llamarse las veces que se quiera y además cuando creamos una macro se genera un directorio en nuestro report con el nombre de macros que contiene todas las macros que hemos declarado. 
 
  
 
