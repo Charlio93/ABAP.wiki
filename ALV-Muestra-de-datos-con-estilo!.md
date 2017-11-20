@@ -153,9 +153,10 @@ Con modificar el valor de los diferentes campos sera suficiente. Después debere
 
 ### Catálogos automáticos
 
-Existe una función que nos genera de manera automática los catálogos pero no suele ser muy fiable ya que tiene mucha limitación ya que declarado de manera manual puedes personalizar cada celda con sus propias características. 
+Existe una función que nos genera de manera automática los catálogos pero no suele ser muy recomendable ya que tiene mucha limitación ya que declarado de manera manual puedes personalizar cada celda con sus propias características. 
+Además esta pensado para generar este catalogo haciendo un _merge_ de dos consultas, de manera que esa función habitualmente veremos que se llama dos veces. 
 
-Para declararlo lo haremos así: 
+Para declarar la función lo haremos así: 
      
       DATA: lt_fcat TYPE slis_t_fieldcat_alv.
       CALL FUNCTION 'REUSE_ALV_FIELDCATALOG_MERGE'
@@ -168,7 +169,7 @@ Para declararlo lo haremos así:
 
 
 
-De esta manera al llamar a la función tendremos nuestro catalogo auto-generado en _lf-cat_
+De esta manera cuando queramso allamar a al función del ALV tendremos nuestro catalogo auto-generado en _lf-cat_
 
 ### Listas 
 
