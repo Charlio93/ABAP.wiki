@@ -220,6 +220,35 @@ Y en la pantalla de selcción:
 Como resultado en nuestro report tendremos la posibilidad de seleccionar un layout guardado y usarlo, y siempre que entremos en el modo ejecución podremos crear nuevos layouts. 
 
 
+### Hotspot
+
+Los **hotspot** son hipervínculos que podemos añadir a los campos de las tablas, normalmente se suelen utilizar para permitir al usuario que navegue a los detalles del campo seleccionado. 
+
+En la declaración del catalogo podemos añadir la sentencia: 
+
+     alv_field-hotspot = 'X'. 
+
+En el campo que queramos convertir en hotspot. Después declararemos la función que queramos que se ejecute al pulsar el campo en cuestión, veamos un ejemplo: 
+
+     FORM user_command USING r_ucomm TYPE sy-ucomm selfield TYPE slis_selfield.
+       IF selfield-fieldname EQ 'EBELN'. 
+         SET PARAMETER ID 'BES' FIELD selfield-value.
+         CALL TRANSACTION 'ME23N' AND SKIP FIRST SCREEN.
+       ENDIF.
+     ENDFORM.
+
+Con esta sub-rutina nos guardamos el nombre del campo que hemos seleccionado en _BES_ y llamamos a una transacción que nos mostrara el detalle de esta celda. 
+
+Para capturar el evento, tendremos que añadir en el campo **EXPORTING** la siguiente sentencia: 
+
+       i_callback_user_command = 'USER_COMMAND'
+
+Donde _USER-COMMAND_ es el nombre de la sub-rutina que hará de _trigger_. 
+    
+
+
+
+
 
 
 
