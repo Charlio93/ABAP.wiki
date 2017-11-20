@@ -245,7 +245,31 @@ Para capturar el evento, tendremos que añadir en el campo **EXPORTING** la sigu
        i_callback_user_command = 'USER_COMMAND'
 
 Donde _USER-COMMAND_ es el nombre de la sub-rutina que hará de _trigger_. 
-    
+
+
+### ALV compuestos
+
+Los ALV son capaces de mostrar información de forma jerárquica a partir de dos o mas consultas. Por ejemplo, si en una tabla guardamos nombres de autores y en otra todos los libros de varios autores; haciendo un ALV jerarquico podriamos mostrar cada linea de la tabla de autores como una cabecera para los libros que ha escrito.
+
+Para llevar a cabo esta funcionalidad bastara con llamar la función adecuada: 
+
+     CALL FUNCTION 'REUSE_ALV_HIERSEQ_LIST_DISPLAY'
+        EXPORTING
+          i_callback_program      = repid
+          is_layout               = alv_layout
+          it_fieldcat             = lt_fcat " catalogo
+          it_events               = ti_evento[] " evento que controla la cabecera
+          i_tabname_header        = c_vbrk " Constante con valor de mi estructura representa slis_tabname
+          i_tabname_item          = c_vbrp " Constate 2 
+          i_structure_name_header = 'ZTAB1302' "estructura
+          i_structure_name_item   = 'ZTAB13021' "estructura 2
+          is_keyinfo              = w_keyinfo "TYPE slis_keyinfo_alv.
+        TABLES
+           t_outtab_header         = gt_tabp " tablas internas
+           t_outtab_item           = gt_tabh 
+ 
+
+
 
 
 
