@@ -1,4 +1,4 @@
-Los Diccionarios en ABAP nos ayudan a administrar las definiciones de los datos, les damos estructura, les ponemos mascaras, formato...
+El Diccionario en ABAP nos ayudan a administrar las definiciones de los datos, les damos estructura, les ponemos mascaras, formato... Es decir controla toda la información de datos y sus esructuras 
 Podríamos diferenciar los siguientes componentes: 
 
 * Dominios
@@ -19,7 +19,7 @@ Los dominios nos ayudan a darle una estructura a los campos, con una cantidad de
 
 ## Elementos de datos 
 
-Son elementos que se vinculan a un dominio en concreto, pueden ser modificados por el usuario y nos ayudan a asignar estructuras para cada campo en la tabla. És decir todos los campos de la tabla pueden tener elementos de datos, que estos a su vez están vinculados con los dominios, recordamos que son los responsables de dar una estructura definida. 
+Son elementos que se vinculan a un dominio en concreto, pueden ser modificados por el usuario y nos ayudan a asignar estructuras para variables, campos de tablas o tablas.
 
 ## Tablas 
 En las tablas podemos agrupar los campos y asignarlos a elementos de datos concretos.
@@ -48,7 +48,7 @@ Este tipo de tablas son las que contendrán la información básica del cliente 
 
 Las vistas en SAP tienen mucha importancia, sobre todo para las tablas custom. Para las tablas Master no tiene sentido hacer vistas, porque en muchos casos la información que contiene es abstracta y no puede ser modificada, ya que muchas veces en una celda puede contenerse otra tabla. (Las tablas Master no acaban de ser una tabla de objetos, pero es algo similar). 
 
-Siempre que querramos hacer una vista simplemente con la transacción **se11** creamos una nueva vista, la asociamos a una tabla y en la pestanya _view fields_ asignamos los campos que queremos mostrar. 
+Siempre que queramos hacer una vista simplemente con la transacción **se11** creamos una nueva vista, la asociamos a una tabla y en la pestanya _view-fields_ asignamos los campos que queremos mostrar. 
 
 Para consolidar los cambios iremos a _Utilidades->Generador actualiz.tab_ y siempre que hagamos una modificación de la vista deberemos pasar por este proceso.  
       
