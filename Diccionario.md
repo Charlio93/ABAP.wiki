@@ -93,7 +93,7 @@ Aunque parezca una funcionalidad potente, hemos de tener cuidado con la modifica
 
 **POR ESE MOTIVO NO RECOMENDARÍA UN USO EXCESIVO...**
 
-Una funcionalidad útil para los TYPE-POOLS en cambio, consiste en declarar constantes, que posteriormente podremos utilizar en código para evitar _hardcodear_ nuestro código, de esta manera tenemos todas las constantes definidas y controladas en un lugar concreto. 
+Una **funcionalidad útil** para los TYPE-POOLS en cambio, consiste en declarar constantes, que posteriormente podremos utilizar para evitar _hardcodear_ nuestro código, de esta manera tenemos todas las constantes definidas y controladas en un lugar concreto. 
  
 
 
