@@ -64,4 +64,37 @@ Existen dos tipos de ayudas de búsqueda:
 Las ayudas son muy sencillas de utilizar simplemente al crearla le asignamos la tabla fuente, los parámetros que queremos para el "dialog" y después asignamos los campos que queremos mostrar, teniendo en cuenta si estos campos son de entrada o de salida. 
 Por ultimo, tenemos que asignar la LPOS y SPOS (aunque desconozco su funcionalidad, simplemente asignando un indice numérico para ambos campos y para cada row sera suficiente)
 
+## Type Pools 
+
+Los type pools en ABAP tienen diversas funcionalidades, normalmente tal y como indica el nombre pueden servir para definir un conjunto de estructuras, una manera mas de encapsular codigo y tenerlo globalizado y estructurando dejando mas limpios nuestros reports. 
+
+Veamos una declaración: 
+
+_En la pantalla de creación de type pool en la transacción se11_
+
+     TYPE_POOL zpomelo. 
+
+     DATA: BEGIN OF zpomelo_estruct_1, 
+           ....
+           ....
+
+     DATA: BEGIN OF zpomelo_estruct_n, 
+           ....
+           ....
+
+
+_En nuestro report_ 
+
+     TYPE-POOLS: zpomelo. 
+     DATA: estruct_1 TYPE zpomelo_estruct_1.  
+
+
+Aunque parezca una funcionalidad potente, hemos de tener cuidado con la modificación de los TYPE_POOLS una vez utilizados en los códigos, porque si en algún momento decidimos modificar algún campo del TYPE-POOL puede afectar a varios programas que no contemplábamos arriesgando la integridad de estos. 
+
+**POR ESE MOTIVO NO RECOMENDARÍA UN USO EXCESIVO...**
+
+Una funcionalidad útil para los TYPE-POOLS en cambio, consiste en declarar constantes, que posteriormente podremos utilizar en código para evitar _hardcodear_ nuestro código, de esta manera tenemos todas las constantes definidas y controladas en un lugar concreto. 
+ 
+
+
 
