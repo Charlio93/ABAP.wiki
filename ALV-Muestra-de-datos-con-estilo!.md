@@ -269,6 +269,40 @@ Para llevar a cabo esta funcionalidad bastara con llamar la función adecuada:
            t_outtab_item           = gt_tabh 
  
 
+# Modo de trabajo actual
+
+Actualmente no se utilizan las funciones para mostrar los alv. En su lugar se llaman a diferentes clases. 
+De las diversas clases que ofrecen esa posibilidad, yo prefiero la **cl_gui_alv_grid**. Una buena alternativa a esta clase, sobre todo para dejar constancia de su existencia es **cl_salv_table**. 
+
+## Trabajamos con cl_gui_alv_grid
+
+Esta clase tiene un método estático **set_table_for_first_display** que necesitara que le exportemos la estructura de la tabla que queremos mostrar y le dejamos que modifique (changing) nuestra tabla interna con los datos rellenados. 
+
+Ademas durante la instancia deberemos indicarle el custom control (el contenedor donde ira este alv). Lo vemos: 
+
+     CREATE OBJECT go_alv EXPORTING i_parent = go_container 
+
+Donde go_container es una instancia de la clase cl_gui_custom_container. Que representa el contenedor donde se ubicara mi alv. 
+
+Con esto sera suficiente para mostrar nuestro alv.
+Añadir que tenemos que tener en cuenta que las dynpros estan en un bucle entre el pbo y el pai, por lo que si nuestro alv lo pintamos en el pbo estará continuamente pintándose, ya que continuamente la dynpro ira saltando de los módulos pbo a los pai, por tanto deberemos añadir la condición siguiente: 
+
+     IF go_alv IS NOT BOUND. 
+        go_alv->set_table_for_first_display().
+     ELSE.
+        go_alv->refresh_table_display(). 
+
+
+
+
+
+
+ 
+
+
+
+
+
 
 
 
