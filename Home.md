@@ -1,3 +1,6 @@
 Welcome to the ABAP wiki!
 
-[ñe](https://github.com/Charlio93/ABAP/wiki/ALV-Muestra-de-datos-con-estilo!)
+
+1. Diccionario (https://github.com/Charlio93/ABAP/wiki/Diccionario)
+
+[](https://github.com/Charlio93/ABAP/wiki/ALV-Muestra-de-datos-con-estilo!)
