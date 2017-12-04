@@ -57,4 +57,79 @@ En la transacción _**se11**_ crearemos nuevos dominios. Deberemos tener en cuen
 
 * Utilizar nuestro estándar añadiendo el sufijo _**ZZD**_ a los dominios. 
 * Momento de especificar el tipo y longitud de los campos tal y como se especifique en el _DF_
-* Añadir la tabla de valores discretos si lo requiere
+* Añadir la tabla de valores discretos que hemos creado anteriormente si lo requiere. 
+
+## Elementos de datos 
+
+Una vez tengamos los dominios podremos crear los elementos de datos, lo haremos des de la transacción **se11** en el apartado **"Tipo de datos"** y seleccionando después **"Elemento de datos"**. Tener en cuenta: 
+
+* Vincular el elemento de dato con el dominio correspondiente. 
+* Añadir las 4 denominaciones de campo, adaptando la descripción a los tamaños. 
+
+## Campos
+
+Una vez ya tengamos el dominio y los elementos de datos tendremos que añadirlos a la estructura en cuestión. Esta estructura debe ser conocida o aportada por nuestro superior. 
+Para añadir estos campo podremos usar la transacción **se11** en el apartado **Tabla de base de datos**. A tener en cuenta: 
+
+* Añadir el campo con el prefijo estándar **ZZ** 
+* Asignar ese campo con su elemento de datos correspondiente. 
+* En la pestaña "Verificar. entrada." deberemos añadir en el campo **Tab.verif** la tabla que contiene los valores discretos para ese campo, de lo contrario no obtendremos ayuda de busqueda. 
+
+## Recacust 
+
+Llegados a este punto podemos determinar que ya tenemos creado todo el esqueleto sobre el que montaremos la adición de los campos. A partir de ahora tendremos que trabajar con la transacción _**recacust**_. 
+Esta transacción parece tener toda la información encapsulada de forma arbórea y de manera jerárquica de toda la implantación del programa para el cliente. Por ese motivo nosotros nos centraremos siempre en la sección "Contrato > Diálogo", pero evidentemente se trata de este caso particular. 
+
+
+## Grupos de campos
+
+Empezaremos por formar un grupo de campo, iremos a la ruta _“Contrato> Diálogo > Formato de pantalla > Grupos de campos > Grupos de campos”_ Donde crearemos dos entradas diferentes ya que claramente en la imagen aportado por el _**DF**_ se diferencian dos secciones, estudio de viabilidad y comercialización. A tener en cuenta: 
+
+* En el directorio **Campos** añadiremos los campos que formaran este primer grupo. 
+* En el directorio **Grupo de campos" no marcaremos ninguna casilla, pero si que le añadiremos un **modulo de funciones** en el campo _Mod.func.modif.cpo._
+
+
+## Vistas
+
+Generaremos vistas de estos campos des de la ruta _Contrato > Diálogo > Vistas_. A tener en cuenta: 
+
+* En el directorio **Vistas** añadiremos las dos entradas de las dos vistas diferentes 
+* En el directorio **Grupos de campos** añadiremos el grupo de campo qe hemos creado anteriormente, correspondiente con la vista. 
+* En el directorio **Otras verificaciones** no sera necesario añadir nada. 
+
+### Haciendo doble clic sobre nuestra vista recién creada añadiremos los siguiente
+
+* Aplicación: REGC 
+* Tipo de diferenciación: 0 
+* Vista de entrada : checked 
+* Vista diál: checked 
+* Programa: (El nombre del programa que contiene nuestros grupos de funciones y nuestras dynpros)
+* Nº Imagen: (se refiere al numero de pantalla) numero de pantalla de nuestras dynpros (aun no estan creadas, don't worry)
+* Antes de salida: (modulo de funciones que ejerza como pbo, por ahora nos copiamos de los anteriores)
+* Tras entrada: (modulo de funciones que ejerza como pai)
+* Imagen de datos: cheked
+
+
+## Creación del pbo y el pai 
+
+Tal y como se a comentado antes por encima, deberemos crear des de la transacción **se80** dos módulos de funciones por cada sección que ejercerán de pbo y pai. Por ahora yo los he copiado de casos anteriores. 
+
+A nivel de anécdota por ahora, los módulos pai y pbo llaman a dos funciones _REGC_GET_BUSOBJ_ y _API_RE_CN_GET_DETAIL_
+y traban practicamente con 3 objetos, _lo-busobj_ , _ld-activity_ y _recn-contract-ci_. 
+
+No hará falta hacer nada especial con estos módulos, ya los habíamos referenciado antes con las vistas creadas.
+
+## Creación de las dynpros. 
+
+Este apartado tampoco tiene mucho misterio. Simplemente en el grupo de funciones del programa con el que hemos estado trabajando añadiremos dos nuevas _screens_. Importante recordar que las vistas estaban vinculadas a los números de screen, por tanto hemos de ser coherentes en ambos lados. 
+En el apartado pbo y pai dejaremos puesto el código: _MODULE pbo._ y _MODULE pai._ según nos convenga. 
+Después solo tendremos que definir el layout, recordamos usando el botón rojo de la parte superior de la barra de herramientas y cojiendo como referencia la estructura padre que contiene los campos que hemos creado. 
+ 
+ 
+
+
+
+
+
+
+
