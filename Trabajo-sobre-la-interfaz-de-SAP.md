@@ -6,11 +6,15 @@ En esta sección trabajaré sobre la interfaz de SAP recreando un ejercicio real
 
 En el diseño funcional para el apartado de contratos, se dice:
 
-1. Las pestañas que formarán la pantalla del contrato
-2. Se solicita una ampliación de campos en la pestaña "Datos generales" y se adjunta una captura con los nuevos campos
-3. Se especifican las características de los campos (nombre, descripción, si contiene lista de valores, si es obligatorio, si es modificable, el tipo de variable, la longitud, y si tiene lógica). 
-4. Solicitud de eliminación de una sección llamada "Contrato" para los contratos de la clase _Z601_ y _Z602_
-5. Para los campos que **SÍ** contienen lista de valores se definen los valores que se podran seleccionar (recordatorio: estamos hablando de los valores discretos de los dominios). 
+1. **Las pestañas** que formarán la pantalla del contrato
+
+2. Se solicita una **ampliación de campos en la pestaña "Datos generales"** y se adjunta una captura con los nuevos campos
+
+3. Se especifican las **características de los campos** (nombre, descripción, si contiene lista de valores, si es obligatorio, si es modificable, el tipo de variable, la longitud, y si tiene lógica). 
+
+4. Solicitud de **eliminación de una sección llamada "Contrato"** para los contratos de la clase _Z601_ y _Z602_
+
+5. Para los campos que **SÍ** contienen lista de valores se definen los **valores que se podrán seleccionar** (recordatorio: estamos hablando de los valores discretos de los dominios). 
 
 # Programación
 
