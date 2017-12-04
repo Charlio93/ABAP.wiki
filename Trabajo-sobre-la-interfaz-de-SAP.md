@@ -124,10 +124,31 @@ No hará falta hacer nada especial con estos módulos, ya los habíamos referenc
 Este apartado tampoco tiene mucho misterio. Simplemente en el grupo de funciones del programa con el que hemos estado trabajando añadiremos dos nuevas _screens_. Importante recordar que las vistas estaban vinculadas a los números de screen, por tanto hemos de ser coherentes en ambos lados. 
 En el apartado pbo y pai dejaremos puesto el código: _MODULE pbo._ y _MODULE pai._ según nos convenga. 
 Después solo tendremos que definir el layout, recordamos usando el botón rojo de la parte superior de la barra de herramientas y cojiendo como referencia la estructura padre que contiene los campos que hemos creado. 
- 
- 
+
+Es importante fijarnos si nuestro grupo de funciones padre llamara a esa pantalla como una screen normal o una subscreen, porque deberemos tocar los atributos de la propia dynpro para adaptarlo a las necesidades del programa, en mi caso como esas dynpros están dentro de pestañas se trata de subscreen.  
 
 
+## Secciones
+
+Volvemos al recacust, a la ruta _Contrato > Diálogo > Secciones_ ,esta vez para definir las secciones. Lógicamente añadiremos una por cada grupo de campos que hemos creado antes. En el directorio vistas le añadiremos como posición en numero 100.000 y luego la vista a la que queremos hacer referencia. 
+
+## Pantallas 
+
+Toca definir que "cajitas" van a definir nuestra pantalla des de la ruta _Contrato > Diálogo >  Pantallas_. Tenemos que contemplar: 
+
+* Creamos una nueva entrada y le damos doble clic, nos aseguramos que tenemos marcados _Imagen de datos_ , _BDT_ y _Normal_
+* En el directorio Secciones añadiremos el nombre de las secciones que queremos que formen nuestra pantalla usando como posiciones valores como 100.000, 200.000 ... Las secciones añadir a veces serán del estándar otras veces serán las nuestras, evidentemente nosotros en medio añadiremos las que acabamos de crear, tal y como se vería en la imagen del _**DF**_
+ 
+## Secuencia de pantallas
+
+Dicho de otra forma el orden de las pestañas. Lo podremos modificar en la ruta _Contrato > Diálogo > Secuencias de Pantalla_
+
+En esta secuencia, añadiremos nuestra pantalla recién creada, ojo, no estamos hablando de crear una nueva como hemos estado haciendo hasta ahora, sino que simplemente nos aseguraremos de que en la pestaña "Datos generales" tire ahora de nuestra pantalla recién creada en vez de la pantalla que había antes.
+
+
+## Pruebas  
+
+En este momento habremos acabado. Como se trataba de un contrato he utilizado al transacción del estándar de SAP _**recn**_  y he probado a guardar una modificación del contrato existente, y comprobando que se guardan los nuevos datos correctamente en la tabla. 
 
 
 
