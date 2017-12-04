@@ -33,6 +33,14 @@ A tener en cuenta:
 * Es importante añadir las claves que sean necesarias.
 * Las tablas han de ser de tipo _**Custom**_ y modo _**Actualización permitida**_. 
 * Cuando creemos la tabla que contiene la descripción, deberemos establecer la **clave foránea**. 
+* En opciones técnicas añadir lo siguiente: 
+
+     Clase de datos: APPL2
+     Categ.tamaño: 0 
+     Grabación en memoria intermedia activada: checked 
+     Grabado completamente en MI: checked
+     Grabar en el log modificaciones de datos: checked  
+
 
 ## Generar vistas de actualización
 
@@ -44,6 +52,15 @@ Una vez ya se han creado las tablas custom que contendrán los valores discretos
 * En el apartado **"Cond.conexión"** añadir el nombre de la tabla a la que le queremos añadir la vista, luego deberemos asegurarnos de que se enlaza con la otra tabla y aparecen ambas. 
 * En la pestaña **"cpo.vista"** tenemos que asegurarnos de que están todos los campo que queremos de ambas tablas! ojo no hara falta hacer una vista extra para la tabla de la descripción, bastará con añadir el campo a esta vista. 
 * Guardar en un bloc de notas las vistas generadas, por si un caso las tuvieran que rellenar los funcionales. 
+* Ir a _Utilidades > Generador actu tab_ y rellenar los campos de la siguiente manera: 
+    
+    Grupo autorizaciones: &NC&
+    Grupo de funciones: (normalmente su prefijo suele ser ZREGF)
+    Paquete (el que toque)
+    Tipo actualización: un nivel 
+    Nº imagen actu.: darle a sugerir pantallas 
+    Rutina grabación: estándar 
+    Darle a la "hojita" para guardar los cambios  
 
 
 ## Añadir los datos discretos 
@@ -151,6 +168,15 @@ En esta secuencia, añadiremos nuestra pantalla recién creada, ojo, no estamos 
 En este momento habremos acabado. Como se trataba de un contrato he utilizado al transacción del estándar de SAP _**recn**_  y he probado a guardar una modificación del contrato existente, y comprobando que se guardan los nuevos datos correctamente en la tabla. 
 
 
+# Extras 
 
+No siempre todo funciona y se adapta perfectamente a la primero justo con nuestras necesidades, en este apartado iré añadiendo conceptos de customización aleatorios que pueden solucionar ciertos problemas.
+
+
+## Estatus del campo
+
+En el recacust en la ruta _Contrato > Dialogo > Formato de pantalla > Grupos de campos > Status de campos_, nos aparecen tres estados, _Crear_ , _Modificar_ , _Visualizar_ que son los estados que nos ofrece SAP para los campos, haciendo doble clic en ellos podemos definir como se comportarán nuestros campos en cada uno de estos estados. 
+
+Si nos pasara que algún campo en el estado de visualización es editable (algo que no tiene mucho sentido) podremos venir aquí y modificarlo para que esto no suceda
 
 
