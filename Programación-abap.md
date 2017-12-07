@@ -1,8 +1,8 @@
 Las transacciones que mas utilizaremos para empezar a programar en ABAP son 
 
-* Reports (se38)     --> Son los programas lineales y planos
-* Funciones (se 37)  --> Similar a los Reports pero con una funcionalidad mas acotada. Están pensados para recibir parámetros y retornar otros  
-* Clases (se 24)     --> Lo que se conoce en la programación POO como Objeto 
+* Reports (se38)     --> Son programas sencillos cuya finalidad suele ser mostrar un listado con una serie de información filtrada
+* Funciones (se 37)  --> Reciben unos parámetros de entrada y retornan unos de salida. Son de carácter global, de manera que podremos llamar a estas "cajas negras" desde cualquiera de nuestros reports.   
+* Clases (se 24)     --> Lo que se conoce en la programación orientada a objetos como Objeto 
 
      Tip: Siempre que necesitemos ayuda acerca de cualquier sintaxis en SAP, colocando el cursor sobre el elemento y 
      pulsando F1 podremos acceder a su ayuda particular. 
