@@ -1,10 +1,11 @@
-Para la programación de ABAP existen diferentes opciones 
+Las transacciones que mas utilizaremos para empezar a programar en ABAP son 
 
 * Reports (se38)     --> Son los programas lineales y planos
 * Funciones (se 37)  --> Similar a los Reports pero con una funcionalidad mas acotada. Están pensados para recibir parámetros y retornar otros  
 * Clases (se 24)     --> Lo que se conoce en la programación POO como Objeto 
 
-     Tip: Siempre que necesitemos ayuda acerca de cualquier sintaxis en SAP, colocando el cursor sobre el elemento y pulsando F1 podremos acceder a su ayuda particular. 
+     Tip: Siempre que necesitemos ayuda acerca de cualquier sintaxis en SAP, colocando el cursor sobre el elemento y 
+     pulsando F1 podremos acceder a su ayuda particular. 
 
 # Reports 
 
