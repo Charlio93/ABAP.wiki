@@ -1,9 +1,5 @@
-*
-*
-*
 La estructura de ABAP funciona por el sistema tradicional por capas
-Siempre que logueemos accedemos a un mandante particular que tiene el mismo workbench del entorno al que pertenece pero los 
-registros de las tablas varían para cada uno.
+Siempre que logueemos accedemos a un mandante particular que tiene el mismo workbench del entorno al que pertenece pero los registros de las tablas varían para cada uno.
 
 En la interficie principal tenemos la opcion de acceder a diferentes transacciones. 
 Existen 4 maneras de acceder a estas transacciones 
@@ -17,14 +13,14 @@ Existen 4 maneras de acceder a estas transacciones
 
 Ejemplos de transacciones comunes: 
 
-	se80 --> busqueda avanzada de programas instalados 
-	se38 --> Permite acceder al codigo y crear nuevos programas (Considerado el navegador de abap) 
+	se80 --> busqueda avanzada de programas instalados (Considerado el navegador de abap)
+	se38 --> Permite acceder al código y crear nuevos programas  
 
 Entendemos pues por transacciones como el link entre usuario o manager y el programa resultante, donde cada 
-transaccion puede tener un programa vinculado y un prorama puede estar vinculado a varias ransacciones 
+transacción puede tener un programa vinculado y un programa puede estar vinculado a varias transacciones 
 
-    Todos los programasdeben empezar por Z como esandar que hara referencia a los programas 
-	con el namespace reservado a lo custom 
+    Todos los programas deben empezar por Z como estándar que hará referencia a los programas 
+    con el namespace reservado a lo custom (son los programas que no vienen de serie en SAP)
 
 El diccionario de abap: (se11) corresponde a la administracion de todas las definiciones de datos
 existentes en el sistema sap (incluye las propias y las custom)
