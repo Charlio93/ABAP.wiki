@@ -10,5 +10,6 @@ Welcome to the ABAP wiki!
 7. [Ejemplos de ejercicios](https://github.com/Charlio93/ABAP/wiki/Repasando-ejercicios)
 8. [Interfaz de SAP](https://github.com/Charlio93/ABAP/wiki/Trabajo-sobre-la-interfaz-de-SAP)
 9. [Links útiles](https://github.com/Charlio93/ABAP/wiki/Links)
+10. [Tips](https://github.com/Charlio93/ABAP/wiki/Tips)
 
 
