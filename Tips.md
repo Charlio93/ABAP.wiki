@@ -3,27 +3,28 @@
 En esta sección se pretende recopilar una serie de consejos o menares de proceder para algunas situaciones con el objetivo de consolidar una manera sólida y estable de trabajar así como una guía de referencia para recordar procedimientos o pequeños trucos de programación en ABAP para nuestra manera de trabajar.
 
 ## Indice  
-
-1- Leer una única libia de una tabla
-2- CRUD Base de datos 
-3- Mostrar datos (Listados Reis)
-4- Modificar valores de listbox y hacer saltar el pai en momentos que nos interese 
-5- Los ALV para los reports 
-6- Ayuda de búsqueda 
-7- Cambiar el texto de ayuda o F1
-8- Llamada a pantallas 
-9- Smartforms 
-10- Activación de ordenes de transporte 
-11- Actividades (Crear, modificar, visualizar ...)
-12- Mensajes como sacarlos correctamente por pantalla 
+1. Leer una única libia de una tabla
+2. CRUD Base de datos 
+3. Mostrar datos (Listados Reis)
+4. Modificar valores de listbox y hacer saltar el pai en momentos que nos interese 
+5. Los ALV para los reports 
+6. Ayuda de búsqueda 
+7. Cambiar el texto de ayuda o F1
+8. Llamada a pantallas 
+9. Smartforms 
+10. Activación de ordenes de transporte 
+11. Actividades (Crear, modificar, visualizar ...)
+12. Mensajes como sacarlos correctamente por pantalla 
 
 ## Descripciones 
 
-1- Existe una función llamada ZRE_ZBDFRAMEWORK_WIZARD_START
+### 1. Leer una única libia de una tabla
+  Existe una función llamada ZRE_ZBDFRAMEWORK_WIZARD_START
   que nos permite obtener una clase personalizada que nos 
   dara una row de datos a partir de una clave. 
-  
-2- Para el manejo de las CRUD de las bbdd se crea siempre un grupo de funciones
+
+### 2. CRUD Base de datos   
+  Para el manejo de las CRUD de las bbdd se crea siempre un grupo de funciones
   que ya se ha implementado muchas veces, sera cuestion de copy paste 
   y substituir todos los valores vinculados a la tabla por la tabla 
   que queramos tratar. 
@@ -37,13 +38,15 @@ En esta sección se pretende recopilar una serie de consejos o menares de proced
   (I --> Insert 
    U --> Update
    ....)
-   
-3- Mostreo de datos: Por lo visto para mostrar los grid alv, se hace con listados reis. 
+  
+### 3. Mostrar datos (Listados Reis) 
+  Mostreo de datos: Por lo visto para mostrar los grid alv, se hace con listados reis. 
   Estos listados pueden encontrarse declarados en la sección "Zrecacust- report del sistema..." 
   Para crearlas necesitaremso uan estructura de la tabla a mostrar, crear un report y crear una 
   nueva clase que herede los metodos de 
   
-4- Para modificar los valores de un listbox en función de otro: En la lista de elementos de la 
+### 4. Modificar valores de listbox y hacer saltar el pai en momentos que nos interese
+   Para modificar los valores de un listbox en función de otro: En la lista de elementos de la 
    Dynpro, en la pestanya grupo de modificaciones campo codigo fuente podemos poner la palabra 
    "TEST", esto hara que el modulo de pai salte en el momento que nosotros modificamos el valor
    del listbox. 
@@ -69,10 +72,9 @@ En esta sección se pretende recopilar una serie de consejos o menares de proced
     EXPORTING
       id     = name
       values = list.
-.     
-   
-   
-5- Recordamos como hacer alv para los reports: IMPORTANTISIMO, CREAR LA ESTRUCTURA EN EL DICCIONARIO
+     
+### 5. Los ALV para los reports   
+ Recordamos como hacer alv para los reports: IMPORTANTISIMO, CREAR LA ESTRUCTURA EN EL DICCIONARIO
 
 
 	FORM show_data.
@@ -96,8 +98,9 @@ En esta sección se pretende recopilar una serie de consejos o menares de proced
 		  t_outtab           = gt_estados_alv.
 
 	ENDFORM.
-	
-6- Ayuda de busqueda: Cuando tenemos un campo que pertenece a un dominio que contiene una tabla de valores
+
+### 6. Ayuda de búsqueda  	
+  Ayuda de busqueda: Cuando tenemos un campo que pertenece a un dominio que contiene una tabla de valores
   discretos y no sale la ayuda de busqueda, podemos usar la sentencia: 
   
   MATCHCODE OBJECT zhrfstatgroup.	
@@ -107,9 +110,11 @@ En esta sección se pretende recopilar una serie de consejos o menares de proced
   
   SELECT-OPTIONS: s_est FOR ztrfstatushdr-status_group MATCHCODE OBJECT zhrfstatgroup.
   
-7- Para cambiar el texto de ayuda bastara con ir a la se11, y luego ir a "Pasar a --> Documentación --> Modificar" 
+### 7. Cambiar el texto de ayuda o F1   
+  Para cambiar el texto de ayuda bastara con ir a la se11, y luego ir a "Pasar a --> Documentación --> Modificar" 
 
-8- Llamada de pantallas: En reports normales podemos preparar diversas pantallas con sus respectivas secciones 
+### 8. Llamada a pantallas
+   Llamada de pantallas: En reports normales podemos preparar diversas pantallas con sus respectivas secciones 
    de selección. Pongamso por caso que necesitamos consultar sobre dos tablas diferentes y queremos que 
    a selección del usuario se muestre una pantalla de selección otra. Haremos lo siguiente: 
    
@@ -124,7 +129,8 @@ En esta sección se pretende recopilar una serie de consejos o menares de proced
 		o
    CALL SCREEN 200 
    
-9- Funcionamiento de los Smartforms: 
+### 9. Smartforms  
+   Funcionamiento de los Smartforms: 
 
 	Recordamos que para poder utilizar una variable tiene que estar declarada en la Inicialización 
 	como parametro de entrada y/o salida
@@ -133,15 +139,19 @@ En esta sección se pretende recopilar una serie de consejos o menares de proced
 	Todas las variables que se quieran usar en el Smartform deben estar declaradas en Global Data 
 	Las variables deben estar rodeades de "&" y se declaran pulsando un boton en los campos de texto 
 	
-10- Si nos crean una orden de transporte y no nos funciona para nuestro usuario, podemos ir a la transaccion se09
+### 10. Activación de ordenes de transporte      
+    Si nos crean una orden de transporte y no nos funciona para nuestro usuario, podemos ir a la transaccion se09
     alli pulsando F6 o haciendo clic derecho, añadir empleado, con añadir nuestro usuario sera suficiente 
 	para generarnos una tarea y asi estar asignados a la orden de transporte creada 
 	
-11- Actividades: Para saber en cualquier momento del programa si estamos en modo visualizar o actualizar lo podemos comprobar 
+### 11. Actividades (Crear, modificar, visualizar ...)    
+   Actividades: Para saber en cualquier momento del programa si estamos en modo visualizar o actualizar lo podemos 
+   comprobar 
     de la siguiente manera: 
 	gd_activity = reca1_activity-*cualquier-actividad*
-	
-12- Mensajes: Los mensajes para la mayoria de proyectos no se sacan de una manera trivial, debemos hacer algunas cosas
+
+### 12. Mensajes como sacarlos correctamente por pantalla 	
+    Mensajes: Los mensajes para la mayoria de proyectos no se sacan de una manera trivial, debemos hacer algunas cosas
     Para empezar iremos a al se91 y en la clase que queramos añadiremos los textos de los mensajes como nuevas entradas.
 	
 	Despues llamaremos al metodo add_message_list, este metodo pone nuestro mensaje en una tabla que contiene todos los
