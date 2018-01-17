@@ -131,32 +131,32 @@ En esta sección se pretende recopilar una serie de consejos o menares de proced
    
 ### 9. Smartforms  
    Funcionamiento de los Smartforms: 
+   
+   Recordamos que para poder utilizar una variable tiene que estar declarada en la Inicialización 
+   como parametro de entrada y/o salida
 
-	Recordamos que para poder utilizar una variable tiene que estar declarada en la Inicialización 
-	como parametro de entrada y/o salida
-
-	Las subrutinas no se declaran en la pestaña de Inicialización, tienen una pestaña dedicada 
-	Todas las variables que se quieran usar en el Smartform deben estar declaradas en Global Data 
-	Las variables deben estar rodeades de "&" y se declaran pulsando un boton en los campos de texto 
+   Las subrutinas no se declaran en la pestaña de Inicialización, tienen una pestaña dedicada 
+   Todas las variables que se quieran usar en el Smartform deben estar declaradas en Global Data 
+   Las variables deben estar rodeades de "&" y se declaran pulsando un boton en los campos de texto 
 	
 ### 10. Activación de ordenes de transporte      
-    Si nos crean una orden de transporte y no nos funciona para nuestro usuario, podemos ir a la transaccion se09
-    alli pulsando F6 o haciendo clic derecho, añadir empleado, con añadir nuestro usuario sera suficiente 
-	para generarnos una tarea y asi estar asignados a la orden de transporte creada 
+   Si nos crean una orden de transporte y no nos funciona para nuestro usuario, podemos ir a la transaccion se09
+   alli pulsando F6 o haciendo clic derecho, añadir empleado, con añadir nuestro usuario sera suficiente 
+   para generarnos una tarea y asi estar asignados a la orden de transporte creada 
 	
 ### 11. Actividades (Crear, modificar, visualizar ...)    
-   Actividades: Para saber en cualquier momento del programa si estamos en modo visualizar o actualizar lo podemos 
-   comprobar 
-    de la siguiente manera: 
-	gd_activity = reca1_activity-*cualquier-actividad*
+  Actividades: Para saber en cualquier momento del programa si estamos en modo visualizar o actualizar lo podemos 
+  comprobar 
+  de la siguiente manera: 
+      gd_activity = reca1_activity-*cualquier-actividad*
 
 ### 12. Mensajes como sacarlos correctamente por pantalla 	
-    Mensajes: Los mensajes para la mayoria de proyectos no se sacan de una manera trivial, debemos hacer algunas cosas
-    Para empezar iremos a al se91 y en la clase que queramos añadiremos los textos de los mensajes como nuevas entradas.
+   Mensajes: Los mensajes para la mayoria de proyectos no se sacan de una manera trivial, debemos hacer algunas cosas
+   Para empezar iremos a al se91 y en la clase que queramos añadiremos los textos de los mensajes como nuevas entradas.
 	
-	Despues llamaremos al metodo add_message_list, este metodo pone nuestro mensaje en una tabla que contiene todos los
-	mensajes de esa dynpro, esto nos facilita informar varios mensajes de error a la vez. 
-	La implementación de este metodo tiene esta pinta: 
+   Despues llamaremos al metodo add_message_list, este metodo pone nuestro mensaje en una tabla que contiene todos los 
+   mensajes de esa dynpro, esto nos facilita informar varios mensajes de error a la vez. 
+   La implementación de este metodo tiene esta pinta: 
 	
 	CALL METHOD add_message_list
           EXPORTING
@@ -177,10 +177,10 @@ En esta sección se pretende recopilar una serie de consejos o menares de proced
         ENDIF.
 	
 	
-	Comentar que para saber sacar el id_tabname con darle al F1 sobre la pestaña que queremos marcar, le damos al martillo y en la sección 
-	"Denominiación campo para bach imput" en "Campo dynpro" nos sale la tabla para el "id_tabname" y el campo para el "id_fieldname"
+   Comentar que para saber sacar el id_tabname con darle al F1 sobre la pestaña que queremos marcar, le damos al martillo y en la sección 
+   "Denominiación campo para bach imput" en "Campo dynpro" nos sale la tabla para el "id_tabname" y el campo para el "id_fieldname"
 	
-	Por ultimo comentar que si nuestro mensaje contiene las variables de tipo '&' hay que pasarselas a la llamada del metodo informando los campos 
+   Por ultimo comentar que si nuestro mensaje contiene las variables de tipo '&' hay que pasarselas a la llamada del metodo informando los campos 
     id_msgv1, id_msgv2...	
 	
    
