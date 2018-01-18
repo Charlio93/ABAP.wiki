@@ -43,9 +43,10 @@ Esta linea llama al metodo insert_line exportando el is_data y modificando una t
      lo_table_strudesc ?= cl_abap_typedescr=>describe_by_data( <ls_table_line> ).
      lt_table_components = lo_table_strudesc->components.
 
-
      lo_excel_strudesc ?= cl_abap_typedescr=>describe_by_data( is_data ).
-     lt_excel_components = lo_excel_strudesc->components.
+     lt_excel_components = lo_excel_strudesc->components. 
+
+
 
 
 
