@@ -46,6 +46,18 @@ Esta linea llama al metodo insert_line exportando el is_data y modificando una t
      lo_excel_strudesc ?= cl_abap_typedescr=>describe_by_data( is_data ).
      lt_excel_components = lo_excel_strudesc->components. 
 
+Que estamos haciendo aquí ? 
+
+En el primer caso hacemos el downcasting de algo abstracto --> **cl_abap_typedescr=>describe_by_data( <ls_table_line> )** 
+a un objeto conocido **lo_table_strudesc**. La parte abstracta importa la linea vacía del paso 1. Recoge algún tipo de descripción. 
+Después se mete unos componentes en una tabla local, haciendo uso del objeto recién creado con las descripciones. 
+
+Para el segundo caso se replica exactamente lo mismo, pero en este caso no usaremos el FieldSymbol, en su lugar usaremos el is_data. 
+
+***
+
+**PASO 3:** Se recupera la información sobre el tipo de linea. Para esto se esta guardando en una estructura interna una linea de la tabla **zre_cl_zcreload** exportando un par de tipos 
+
 
 
 
