@@ -34,13 +34,15 @@ Esta linea llama al metodo insert_line exportando el is_data y modificando una t
 
 ### Método insert_line
 
-**PASO 1:** Este metodo empieza añadiendo una linea vacía a la tabla ** ct_table ** y se lo asigna a un field symbol llamado **<ls_table_line>**  
+**PASO 1:** Este metodo empieza añadiendo una linea vacía a la tabla **ct_table** y se lo asigna a un field symbol llamado **<ls_table_line>**  
 
 ***
 
 **PASO 2:** Se recuperan los tipos de estructura 
+
      lo_table_strudesc ?= cl_abap_typedescr=>describe_by_data( <ls_table_line> ).
      lt_table_components = lo_table_strudesc->components.
+
 
      lo_excel_strudesc ?= cl_abap_typedescr=>describe_by_data( is_data ).
      lt_excel_components = lo_excel_strudesc->components.
