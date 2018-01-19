@@ -19,8 +19,8 @@ Ejemplos de transacciones comunes:
 Entendemos pues por transacciones como el link entre usuario o manager y el programa resultante, donde cada 
 transacción puede tener un programa vinculado y un programa puede estar vinculado a varias transacciones 
 
-    Todos los programas deben empezar por Z como estándar que hará referencia a los programas 
-    con el namespace reservado a lo custom (son los programas que no vienen de serie en SAP)
+    Todos nuestros programas deben empezar por la letra "Z" que hará referencia a los programas 
+    con el namespace reservado a lo custom (todos aquellos programas que **no** vienen de serie en SAP)
 
 El diccionario de abap: (se11) corresponde a la administracion de todas las definiciones de datos
 existentes en el sistema sap (incluye las propias y las custom)
