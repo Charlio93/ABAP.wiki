@@ -1,4 +1,4 @@
-La estructura de ABAP funciona por el sistema tradicional por capas
+La estructura de ABAP funciona por el sistema tradicional por capas.
 Siempre que logueemos accedemos a un mandante particular que tiene el mismo workbench del entorno al que pertenece pero los registros de las tablas varían para cada uno.
 
 En la interficie principal tenemos la opcion de acceder a diferentes transacciones. 
