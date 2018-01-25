@@ -55,9 +55,15 @@ Tenemos que hacer un par de tipos de tabla. Uno de ellos sera tipo de tabla de l
 
 Una vez ya tenemos las estructuras continuamos con las clases, empezaremos por crear la clase de lectura para la tabla del log. Mirar TIP 1 (https://github.com/Charlio93/ABAP/wiki/Tips)
 
-Después crearemos una clase que herede de **ZRE_CL_LOAD_REIS** esta clase es muy importante porque se encargará de hacer todo el mapeo y rellenar los datos de los sucesos en nuestra tabla de log. 
+Después crearemos una clase que herede de **ZRE_CL_LOAD_REIS** esta clase es muy importante porque se encargará de hacer todo el mapeo y rellenar los datos de los sucesos en nuestra tabla de log. En esta clase deberemos definir entradas como estas en la private section: 
 
-De esta tabla tendremos que redefinir estos 5 métodos: 
+ DATA:
+    mt_additional_text TYPE TABLE OF **zereload_be_additional_text**.
+
+Donde el campo en negrita representa una de las estructuras que hemos diseñado (recordamos, las pestañas del excel).
+Definiremos de esta manera todas nuestras estructuras.   
+
+Además de esta clase tendremos que redefinir estos 5 métodos: 
 
 * _ADD_LINE_TYPE 
 * _CREATE_OBJECT
@@ -68,11 +74,104 @@ De esta tabla tendremos que redefinir estos 5 métodos:
 Los iremos viendo paso a paso para saber que tenemos que hacer: 
 
 ### ADD_LINE_TYPE
+   
+CASE id_linetype.
+  WHEN '1'. insert_line( EXPORTING is_data = is_data CHANGING ct_table = **mt_general**        ).
+  WHEN '2'. insert_line( EXPORTING is_data = is_data CHANGING ct_table = **mt_user_status**    ).
+  WHEN '3'. insert_line( EXPORTING is_data = is_data CHANGING ct_table = **mt_promotions**     ).
+   
+Esta redefinición es muy sencilla bastara con substituir los campos en negrita por nuestros tipos de tabla creados en las sección privada de nuestra clase 
 
 ### CREATE_OBJECT
 
+Este metodo dependerá mucho del objeto que queramos cargar en mi caso se trata de una UE y por tanto con llamar a la función **BAPI_RE_BE_CREATE** será suficiente, pero hay proyectos de carga determinados que pueden requerir mucho mas trabajo en este sección.  
+
 ### GET_ALV_LIST_FROM_LOG
 
+ DATA: lt_logtab TYPE mtype_t_log,
+       ls_logtab TYPE mtype_s_log.
+
+ FIELD-SYMBOLS: <lt_tab> TYPE mtype_t_alv,
+                <ls_tab> TYPE mtype_s_alv.
+
+* Hacemos la asignacion a la tabla ALV
+    ASSIGN mr_list->* TO <lt_tab>.
+
+* Recuperamos todos los registros del log de ejecucion
+    TRY.
+     zrebccl_ztreloadlogbe_read=>get_list( EXPORTING id_logid = md_log
+                                          IMPORTING et_list  = lt_logtab ).
+      CATCH cx_c2s_data_not_found .
+    ENDTRY.
+
+* Por cada registro recuperamos la informacion del ALV
+    LOOP AT lt_logtab INTO ls_logtab.
+      INSERT INITIAL LINE INTO TABLE <lt_tab> ASSIGNING <ls_tab>.
+      <ls_tab>-tab = ls_logtab-tab.
+      <ls_tab>-id  = ls_logtab-id.
+    ENDLOOP.
+
+
+Para este caso bastara con cambiar todas las referencias a tablas y estructuras para adaptarlo a nuestro caso particular.
+ 
 ### INSERT_LOG_ITEM
 
+    DATA: ls_log TYPE ztreloadlogbe.
+
+    FIELD-SYMBOLS: <lt_tab> TYPE mtype_t_alv,
+                   <ls_tab> TYPE mtype_s_alv.
+
+* Insertamos una linea en la tabla del log
+    ASSIGN mr_list->* TO <lt_tab>.
+    IF <lt_tab> IS ASSIGNED.
+      READ TABLE <lt_tab> ASSIGNING <ls_tab> WITH KEY id = id_id.
+      IF <ls_tab> IS ASSIGNED.
+        ls_log-key = is_key.
+        ls_log-id  = id_id.
+        ls_log-tab = <ls_tab>-tab.
+      ENDIF.
+    ENDIF.
+
+* Lo insertamos en la tabla de BBDD
+
+    CALL FUNCTION 'Z_RELOAD_ZTRELOADLOGBE_UPD_S'
+      EXPORTING
+        is_data      = ls_log
+        id_operation = reca0_operation-insert
+      EXCEPTIONS
+        OTHERS       = 3.
+
+Momento de hacer el update llamando a la clase que habiamso creado con el wizzard siguiendo los paso del TIP 1 para hacer un update. Igual que antes adaptar a nuestro caso modificando nombres de tablas y estructuras. 
+
+
 ### SET_ALV_DATA
+
+
+    DATA: ls_list    TYPE mtype_s_line,
+          ls_general LIKE LINE OF mt_general.
+
+    FIELD-SYMBOLS: <lt_data> TYPE ANY TABLE,
+                   <ls_data> TYPE mtype_s_alv.
+
+* Hacemos la asignacion a la tabla de datos generales
+    ASSIGN mr_list->* TO <lt_data>.
+
+* Recuperamos registro a registro
+    LOOP AT mt_list INTO ls_list.
+
+      READ TABLE mt_general INTO ls_general WITH KEY zzidext = ls_list-id.
+      INSERT INITIAL LINE INTO TABLE <lt_data> ASSIGNING <ls_data>.
+
+      IF <ls_data> IS ASSIGNED.
+        <ls_data>-id  = ls_general-zzidext.
+        <ls_data>-tab = ls_general-tab.
+      ENDIF.
+    ENDLOOP.
+
+
+Lo mismo que los dos metodos anteriores, adaptamos y listo. 
+
+
+# Configuraciones 
+
+Una vez hemos terminado todas estas declaraciones pasaremos al **zrecacust** 
