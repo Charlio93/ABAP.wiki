@@ -175,15 +175,18 @@ Lo mismo que los dos metodos anteriores, adaptamos y listo.
 # Configuraciones 
 
 Una vez hemos terminado todas estas declaraciones pasaremos al **zrecacust** 
-Como hemos tratando con un listado REIS podemos empezar añadiendo los parametros necesarios para que funcione en la ruta: 
+Como hemos tratando con un listado REIS podemos empezar añadiendo los parametros necesarios para que funcione en la ruta:
+ 
       Sistema de información --> Reports del sistema de información
 
 Después prepararemos el motor de carga, para ello iremos a la ruta: 
+
       Herramientas--> Motor de carga --> Definir programas de carga
 
 En esta sección deberemos informar: 
 
 * Clases de programa de carga: Es fácil, solo tenemos que replicar ejemplos anteriores 
+
 * Parametrización de datos de programa: Hay que poner especial atención en esta parte pues deberemos informar una a una los nombres de las pestañas exactamente igual como aparecen en el excel (mayúsculas, minúsculas y acentos) y mismo orden, además deberemos ser coherentes con los números que pusimos en el metodo redefinido _ADD_LINE_TYPE. 
 Por último **deberemos marcar** el checkbox **D.General.** ese y solo ese y ha de corresponder a la pestaña que contiene precisamente los datos generales. 
 
