@@ -88,58 +88,58 @@ Este metodo dependerá mucho del objeto que queramos cargar en mi caso se trata 
 
 ### GET_ALV_LIST_FROM_LOG
 
- DATA: lt_logtab TYPE mtype_t_log,
-       ls_logtab TYPE mtype_s_log.
+DATA: lt_logtab TYPE mtype_t_log,
+ls_logtab TYPE mtype_s_log.
 
- FIELD-SYMBOLS: <lt_tab> TYPE mtype_t_alv,
-                <ls_tab> TYPE mtype_s_alv.
+FIELD-SYMBOLS: <lt_tab> TYPE mtype_t_alv,
+<ls_tab> TYPE mtype_s_alv.
 
-* Hacemos la asignacion a la tabla ALV
-    ASSIGN mr_list->* TO <lt_tab>.
+" Hacemos la asignacion a la tabla ALV
+ ASSIGN mr_list->* TO <lt_tab>.
 
-* Recuperamos todos los registros del log de ejecucion
-    TRY.
-     zrebccl_ztreloadlogbe_read=>get_list( EXPORTING id_logid = md_log
-                                          IMPORTING et_list  = lt_logtab ).
-      CATCH cx_c2s_data_not_found .
-    ENDTRY.
+" Recuperamos todos los registros del log de ejecucion
+TRY.
+ zrebccl_ztreloadlogbe_read=>get_list( EXPORTING id_logid = md_log
+ IMPORTING et_list  = lt_logtab ).
+CATCH cx_c2s_data_not_found .
+ENDTRY.
 
-* Por cada registro recuperamos la informacion del ALV
-    LOOP AT lt_logtab INTO ls_logtab.
-      INSERT INITIAL LINE INTO TABLE <lt_tab> ASSIGNING <ls_tab>.
-      <ls_tab>-tab = ls_logtab-tab.
-      <ls_tab>-id  = ls_logtab-id.
-    ENDLOOP.
+" Por cada registro recuperamos la informacion del ALV
+LOOP AT lt_logtab INTO ls_logtab.
+ INSERT INITIAL LINE INTO TABLE <lt_tab> ASSIGNING <ls_tab>.
+ <ls_tab>-tab = ls_logtab-tab.
+ <ls_tab>-id  = ls_logtab-id.
+ENDLOOP.
 
 
 Para este caso bastara con cambiar todas las referencias a tablas y estructuras para adaptarlo a nuestro caso particular.
  
 ### INSERT_LOG_ITEM
 
-    DATA: ls_log TYPE ztreloadlogbe.
+ DATA: ls_log TYPE ztreloadlogbe.
 
-    FIELD-SYMBOLS: <lt_tab> TYPE mtype_t_alv,
-                   <ls_tab> TYPE mtype_s_alv.
+ FIELD-SYMBOLS: <lt_tab> TYPE mtype_t_alv,
+ <ls_tab> TYPE mtype_s_alv.
 
-* Insertamos una linea en la tabla del log
-    ASSIGN mr_list->* TO <lt_tab>.
-    IF <lt_tab> IS ASSIGNED.
-      READ TABLE <lt_tab> ASSIGNING <ls_tab> WITH KEY id = id_id.
-      IF <ls_tab> IS ASSIGNED.
-        ls_log-key = is_key.
-        ls_log-id  = id_id.
-        ls_log-tab = <ls_tab>-tab.
-      ENDIF.
-    ENDIF.
+" Insertamos una linea en la tabla del log
+ ASSIGN mr_list->* TO <lt_tab>.
+ IF <lt_tab> IS ASSIGNED.
+  READ TABLE <lt_tab> ASSIGNING <ls_tab> WITH KEY id = id_id.
+  IF <ls_tab> IS ASSIGNED.
+   ls_log-key = is_key.
+   ls_log-id  = id_id.
+   ls_log-tab = <ls_tab>-tab.
+  ENDIF.
+ ENDIF.
 
-* Lo insertamos en la tabla de BBDD
+" Lo insertamos en la tabla de BBDD
 
-    CALL FUNCTION 'Z_RELOAD_ZTRELOADLOGBE_UPD_S'
-      EXPORTING
-        is_data      = ls_log
-        id_operation = reca0_operation-insert
-      EXCEPTIONS
-        OTHERS       = 3.
+CALL FUNCTION 'Z_RELOAD_ZTRELOADLOGBE_UPD_S'
+EXPORTING
+ is_data      = ls_log
+ id_operation = reca0_operation-insert
+EXCEPTIONS
+  OTHERS       = 3.
 
 Momento de hacer el update llamando a la clase que habiamso creado con el wizzard siguiendo los paso del TIP 1 para hacer un update. Igual que antes adaptar a nuestro caso modificando nombres de tablas y estructuras. 
 
@@ -147,26 +147,26 @@ Momento de hacer el update llamando a la clase que habiamso creado con el wizzar
 ### SET_ALV_DATA
 
 
-    DATA: ls_list    TYPE mtype_s_line,
-          ls_general LIKE LINE OF mt_general.
+DATA: ls_list    TYPE mtype_s_line,
+ls_general LIKE LINE OF mt_general.
 
-    FIELD-SYMBOLS: <lt_data> TYPE ANY TABLE,
-                   <ls_data> TYPE mtype_s_alv.
+FIELD-SYMBOLS: <lt_data> TYPE ANY TABLE,
+<ls_data> TYPE mtype_s_alv.
 
-* Hacemos la asignacion a la tabla de datos generales
-    ASSIGN mr_list->* TO <lt_data>.
+" Hacemos la asignacion a la tabla de datos generales
+  ASSIGN mr_list->* TO <lt_data>.
 
-* Recuperamos registro a registro
-    LOOP AT mt_list INTO ls_list.
+" Recuperamos registro a registro
+  LOOP AT mt_list INTO ls_list.
 
-      READ TABLE mt_general INTO ls_general WITH KEY zzidext = ls_list-id.
-      INSERT INITIAL LINE INTO TABLE <lt_data> ASSIGNING <ls_data>.
+  READ TABLE mt_general INTO ls_general WITH KEY zzidext = ls_list-id.
+  INSERT INITIAL LINE INTO TABLE <lt_data> ASSIGNING <ls_data>.
 
-      IF <ls_data> IS ASSIGNED.
-        <ls_data>-id  = ls_general-zzidext.
-        <ls_data>-tab = ls_general-tab.
-      ENDIF.
-    ENDLOOP.
+  IF <ls_data> IS ASSIGNED.
+  <ls_data>-id  = ls_general-zzidext.
+  <ls_data>-tab = ls_general-tab.
+  ENDIF.
+ENDLOOP.
 
 
 Lo mismo que los dos metodos anteriores, adaptamos y listo. 
