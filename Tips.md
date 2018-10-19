@@ -39,6 +39,15 @@ En esta sección se pretende recopilar una serie de consejos o menares de proced
    U --> Update
    ....)
   
+  Es importante tener en cuenta que a la hora de crear este tipo de grupo de funciones tenemos que adaptarla a nuestra 
+  tabla. 
+     1- Cambiando los parámetros de entrada y salida.
+     2- Modificando el top también con los datos de nuestra tabla. 
+     3- Tenemos que generar una estrucutra con el mismo nombre pero añadiendo el sufijo "_KZ"
+     4- También tendremos que hacxer el tipo tabla de la estructura "KZ" 
+
+Para hacer la estrucutra zk añadiremos el campo kz y haremos un include nuestra estrucutra, de esta manera podemos indicar al grupo de funciones que operación queremos hacer para cada linea. 
+  
 ### 3. Mostrar datos (Listados Reis) 
   Mostreo de datos: Por lo visto para mostrar los grid alv, se hace con listados reis. 
   Estos listados pueden encontrarse declarados en la sección "Zrecacust- report del sistema..." 
